@@ -1,18 +1,93 @@
-import{useState}from'react';import{ArrowUpRight,ArrowDownRight,Menu,X,Search,BookOpen,Instagram,Megaphone,MonitorSmartphone,Star,MapPin,Compass,Camera,ChartNoAxesCombined,Target,Globe2,ChevronDown,Check,Mail}from'lucide-react';
-const data={
-hr:{nav:['Usluge','Kako radimo','Suradnja','Pitanja','Kontakt'],eyebrow:'MARKETING ZA TURIZAM · SPLIT & DALMACIJA',hero:<>Neka vas gosti pronađu<br/><em>prije nego što stignu</em><br/>u Split.</>,intro:'Pomažemo turističkim tvrtkama, restoranima i smještajima doći do putnika dok planiraju putovanje. Lokalno znanje. Pametan marketing. Više pravih upita.',cta:'Dogovorite besplatan razgovor',explore:'Istražite usluge',note:'Bez obveze · Odgovaramo unutar jednog radnog dana',why:'ZAŠTO LUNA',whyTitle:<>Ne nagađamo što putnici žele.<br/><em>Mi ih svakodnevno inspiriramo.</em></>,whyText:'Split City Guide je vodič za samostalne putnike koji uređuju ljudi koji ovdje žive. To znanje pretvaramo u marketing koji vaš posao povezuje s gostima koji ga traže.',serviceLabel:'ŠTO RADIMO',serviceTitle:<>Sve što treba da vas putnici<br/><em>vide, odaberu i rezerviraju.</em></>,serviceText:'Jedna usluga ili cjelovita suradnja. Plan prilagođavamo vašem poslu, sezoni i budžetu.',process:'JEDNOSTAVAN PROCES',processTitle:<>Od prvog razgovora<br/><em>do boljih rezultata.</em></>,audience:'KOME POMAŽEMO',audienceTitle:<>Za one koji žive<br/><em>od putovanja i doživljaja.</em></>,work:'OBLICI SURADNJE',workTitle:<>Pravi opseg podrške<br/><em>za vaš sljedeći korak.</em></>,faq:'DOBRO JE ZNATI',faqTitle:<>Imate pitanje?<br/><em>Imamo odgovor.</em></>,contact:'KRENIMO ZAJEDNO',contactTitle:<>Vaš sljedeći gost<br/><em>možda vas već traži.</em></>,contactText:'Recite nam nešto o svom poslu. Predložit ćemo sljedeći korak i termin za kratak, besplatan razgovor.',contactCta:'Pošaljite upit',where:'Split, Hrvatska · Cijela Dalmacija',footer:'Marketinška agencija za turizam u Splitu i Dalmaciji.',services:[['SEO i lokalni SEO','Budite vidljivi kada putnici pretražuju Split. Optimiziramo vašu web stranicu i Google profil.',Search,['Google profil tvrtke i karte','Istraživanje ključnih riječi','Tehnička provjera stranice']],['Sadržaj i vodiči','Priče, članci, opisi tura i odredišne stranice koje odgovaraju na pitanja vaših budućih gostiju.',BookOpen,['Članci i turistički vodiči','Opisi usluga i tura','Dvojezični sadržaj']],['Društvene mreže','Dosljedna prisutnost na mrežama uz sadržaj koji prati karakter vašeg brenda i sezonu.',Instagram,['Plan objava','Fotografije i kratki video','Instagram, Facebook i TikTok']],['Plaćeno oglašavanje','Google i Meta kampanje usmjerene na putnike koji planiraju posjet Splitu i Dalmaciji.',Megaphone,['Google Ads i Meta Ads','Ciljanje pravih gostiju','Praćenje upita i rezultata']],['Web stranice i rezervacije','Brze, pregledne i dvojezične stranice koje pretvaraju posjetitelje u konkretne upite.',MonitorSmartphone,['Moderan web dizajn','HR / EN sadržaj','Upiti i online rezervacije']],['Recenzije i ugled','Pomozite zadovoljnim gostima podijeliti iskustvo i izgradite povjerenje budućih posjetitelja.',Star,['Strategija prikupljanja recenzija','Google i TripAdvisor','Upravljanje odgovorima']]],steps:[['Upoznavanje','Razgovaramo o vašem poslu, gostima i ciljevima za sezonu.'],['Analiza','Pregledamo web stranicu, Google profil, društvene mreže i konkurenciju.'],['Plan','Dobivate jasan prijedlog s prioritetima, rokovima i budžetom.'],['Provedba','Kreiramo sadržaj, objavljujemo i pokrećemo kampanje.'],['Rast','Pratimo upite i rezultate te prilagođavamo aktivnosti.']],audiences:['Izleti i brodske ture','Restorani, konobe i barovi','Apartmani, vile i mali hoteli','Najam skutera, auta i opreme','Muzeji, galerije i lokalni proizvođači','Aktivni odmor i avanture'],plans:[['01','Početni audit','Jasna slika o vašoj online prisutnosti i konkretnim prilikama za napredak.','Za tvrtke koje žele znati gdje su prije ulaganja.'],['02','Mjesečna suradnja','Kontinuirani rad na SEO-u, sadržaju, društvenim mrežama i oglasima uz redovito izvještavanje.','Za poslove koji žele stabilan rast tijekom cijele godine.'],['03','Sezonska kampanja','Fokusirana kampanja za predsezonu, sezonu ili poseban događaj — od plana do završnog izvještaja.','Za ture, smještaj i ugostitelje koji pune kalendar.']],faqs:[['Radite li samo s tvrtkama iz Splita?','Fokus nam je Split i srednja Dalmacija, uključujući otoke. Ako vaši gosti dolaze ovamo, možemo pomoći.'],['Kada se vide prvi rezultati?','Oglasi mogu donijeti upite već u prvim tjednima. SEO i sadržaj rastu sporije, obično kroz nekoliko mjeseci, pa ih je najbolje pokrenuti prije sezone.'],['Je li objava na Split City Guideu uključena?','Može biti dio plana. Objavljujemo samo sadržaj koji je putnicima koristan, a plaćene objave jasno označavamo.'],['Na kojim jezicima radite?','Sadržaj, oglase i web stranice radimo na hrvatskom i engleskom.'],['Što trebam pripremiti za prvi razgovor?','Ništa posebno. Dovoljno je znati tko su vaši gosti i što želite postići ove sezone.']]},
-en:{nav:['Services','Our process','Work together','FAQ','Contact'],eyebrow:'TOURISM MARKETING · SPLIT & DALMATIA',hero:<>Be found by your guests<br/><em>before they arrive</em><br/>in Split.</>,intro:'We help tourism businesses, restaurants and accommodation reach travellers while they are planning their trip. Local insight. Smarter marketing. More meaningful enquiries.',cta:'Book a free consultation',explore:'Explore our services',note:'No obligation · We reply within one business day',why:'WHY LUNA',whyTitle:<>We don’t guess what travellers want.<br/><em>We inspire them every day.</em></>,whyText:'Split City Guide is an independent travel guide created by people who live here. We turn that local knowledge into marketing that connects your business with travellers looking for what you offer.',serviceLabel:'WHAT WE DO',serviceTitle:<>Everything you need to be<br/><em>seen, chosen and booked.</em></>,serviceText:'Choose one service or a complete partnership. We shape every plan around your business, season and budget.',process:'A SIMPLE PROCESS',processTitle:<>From the first conversation<br/><em>to better results.</em></>,audience:'WHO WE HELP',audienceTitle:<>For businesses built<br/><em>around travel and experiences.</em></>,work:'WAYS TO WORK TOGETHER',workTitle:<>The right level of support<br/><em>for your next step.</em></>,faq:'GOOD TO KNOW',faqTitle:<>A question?<br/><em>We have an answer.</em></>,contact:'LET’S WORK TOGETHER',contactTitle:<>Your next guest<br/><em>might already be looking.</em></>,contactText:'Tell us a little about your business. We’ll suggest a next step and a time for a short, free consultation.',contactCta:'Send an enquiry',where:'Split, Croatia · Across Dalmatia',footer:'Tourism marketing agency in Split and Dalmatia.',services:[['SEO & local SEO','Be visible when travellers search for Split. We optimise your website and Google Business Profile.',Search,['Google Business Profile & Maps','Keyword research','Technical website audit']],['Content & travel guides','Stories, articles, tour descriptions and landing pages that answer your future guests’ questions.',BookOpen,['Articles and travel guides','Service and tour descriptions','Bilingual content']],['Social media','A consistent social presence with content that reflects your brand and the season.',Instagram,['Content calendar','Photography and short video','Instagram, Facebook & TikTok']],['Paid advertising','Google and Meta campaigns reaching travellers planning a visit to Split and Dalmatia.',Megaphone,['Google Ads & Meta Ads','Audience targeting','Enquiry and result tracking']],['Websites & bookings','Fast, clear, bilingual websites designed to turn visitors into real enquiries.',MonitorSmartphone,['Modern web design','HR / EN content','Enquiries and online bookings']],['Reviews & reputation','Help happy guests share their experience and build trust with future visitors.',Star,['Review generation strategy','Google and TripAdvisor','Review response support']]],steps:[['Discover','We talk about your business, guests and goals for the season.'],['Analyse','We review your website, Google profile, social media and competitors.'],['Plan','You receive a clear proposal with priorities, timelines and budget.'],['Deliver','We create content, publish and launch campaigns.'],['Grow','We track enquiries and results, then refine the approach.']],audiences:['Excursions & boat tours','Restaurants, taverns & bars','Apartments, villas & boutique hotels','Scooter, car & equipment rental','Museums, galleries & local makers','Outdoor activities & adventures'],plans:[['01','Initial audit','A clear picture of your online presence and practical opportunities to improve.','For businesses that want clarity before investing.'],['02','Monthly partnership','Ongoing SEO, content, social media and advertising, with regular reporting.','For businesses looking for steady, year-round growth.'],['03','Seasonal campaign','A focused campaign for pre-season, peak season or a special event — from strategy to final report.','For tours, accommodation and hospitality businesses filling their calendar.']],faqs:[['Do you only work with businesses in Split?','Our focus is Split and central Dalmatia, including the islands. If your guests come here, we can help.'],['When will I see the first results?','Ads can generate enquiries within the first weeks. SEO and content grow more gradually, usually over several months.'],['Is a feature on Split City Guide included?','It can be part of your plan. We publish content that is genuinely useful to travellers and clearly label paid placements.'],['Which languages do you work in?','We create content, ads and websites in Croatian and English.'],['What should I prepare for our first call?','Nothing special. Just know who your guests are and what you want to achieve this season.']]}}
-const email='luna@splitcityguide.net';
-function Heading({label,title,text}){return <div className="section-heading"><span className="eyebrow">{label}</span><h2>{title}</h2>{text&&<p>{text}</p>}</div>}
-export default function App(){const[lang,setLang]=useState('hr'),[open,setOpen]=useState(false),[faq,setFaq]=useState(0);const t=data[lang],ids=['services','process','work','faq','contact'],subject=lang==='hr'?'Upit za marketinšku suradnju — Luna':'Marketing partnership enquiry — Luna',body=lang==='hr'?'Pozdrav Luna timu,\n\nNaziv i lokacija mog posla:\nŠto nudim i tko su moji gosti:\nŠto želim postići ove sezone:\n':'Hello Luna team,\n\nBusiness name and location:\nWhat I offer and who my guests are:\nWhat I want to achieve this season:\n',mail=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;return <div id="top">
-<header className="header"><a className="brand" href="#top"><span className="brand-name">luna<span>.</span></span><small>BY SPLIT CITY GUIDE</small></a><nav className={open?'nav nav-open':'nav'}>{t.nav.map((n,i)=><a key={n} href={'#'+ids[i]} onClick={()=>setOpen(false)}>{n}</a>)}</nav><div className="head-actions"><div className="lang"><button className={lang==='hr'?'active':''} onClick={()=>setLang('hr')}>HR</button><i/> <button className={lang==='en'?'active':''} onClick={()=>setLang('en')}>EN</button></div><a className="small-cta" href={mail}>{t.cta} <ArrowUpRight size={15}/></a><button className="menu" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div></header>
-<main><section className="hero"><div className="hero-copy"><div className="eyebrow"><b/> {t.eyebrow}</div><h1>{t.hero}</h1><p>{t.intro}</p><div className="actions"><a className="button dark" href={mail}>{t.cta}<ArrowUpRight size={17}/></a><a className="under-link" href="#services">{t.explore}<ArrowDownRight size={17}/></a></div><div className="note"><i/>{t.note}</div></div><div className="hero-art"><div className="sun"/><div className="coordinates">43°30' N <span>16°26' E</span></div><div className="hill hill-back"/><div className="hill hill-front"/><div className="water"><i/><i/><i/></div><div className="art-caption"><span>DALMATIAN COAST</span><strong>Find your place<br/>in the sun.</strong><small>SPLIT · CROATIA</small></div><div className="art-stamp"><Compass size={23}/><span>LOCAL<br/>PERSPECTIVE</span></div></div></section>
-<div className="ticker"><span>✳ LOCAL KNOW-HOW</span><span>✳ CONTENT THAT CONNECTS</span><span>✳ MARKETING THAT GROWS</span></div>
-<section className="why section"><div className="why-mark"><span>L</span><div>LOCAL<br/>KNOWLEDGE<br/>GLOBAL REACH</div><Globe2/></div><div><span className="eyebrow">{t.why}</span><h2>{t.whyTitle}</h2><p>{t.whyText}</p><div className="why-points">{[['01','Lokalni, ne generički','Poznajemo Split, Dalmaciju, ritam sezone i pitanja koja gosti postavljaju.'],['02','Sadržaj koji ljudi čitaju','Pišemo korisne vodiče i članke koji odgovaraju na stvarne potrebe putnika.'],['03','Publika koja već planira','Vaš posao predstavljamo na Split City Guideu, mjestu na kojem putnici istražuju što raditi.']].map(([n,h,p])=><div key={n}><b>{n}</b><span><strong>{h}</strong><small>{p}</small></span></div>)}</div></div></section>
-<section className="services section" id="services"><Heading label={t.serviceLabel} title={t.serviceTitle} text={t.serviceText}/><div className="service-grid">{t.services.map(([name,desc,Icon,items],i)=><article className="service-card" key={name}><div className="service-top"><span>0{i+1}</span><Icon size={24}/></div><h3>{name}</h3><p>{desc}</p><ul>{items.map(x=><li key={x}><Check size={14}/>{x}</li>)}</ul><a href={mail} aria-label={name}><ArrowUpRight/></a></article>)}</div></section>
-<section className="process section" id="process"><Heading label={t.process} title={t.processTitle} text={lang==='hr'?'Jasan plan, otvorena komunikacija i mjerljivi koraci. Znate što radimo i zašto.':'A clear plan, open communication and measurable steps. You always know what we do and why.'}/><div className="steps">{t.steps.map(([h,p],i)=><div className="step" key={h}><span className="step-no">0{i+1}</span><div className="step-icon">{[<Compass/>,<Search/>,<Target/>,<Camera/>,<ChartNoAxesCombined/>][i]}</div><h3>{h}</h3><p>{p}</p>{i!==4&&<span className="step-arrow">↗</span>}</div>)}</div></section>
-<section className="audience section"><div><span className="eyebrow">{t.audience}</span><h2>{t.audienceTitle}</h2><p>{lang==='hr'?'Od malog obiteljskog posla do tvrtke s više lokacija — marketing prilagođavamo vašim gostima.':'From a small family business to a multi-location company — we tailor marketing to your guests.'}</p></div><div className="audience-list">{t.audiences.map((a,i)=><div key={a}><span>0{i+1}</span>{a}<ArrowUpRight size={17}/></div>)}</div></section>
-<section className="work section" id="work"><Heading label={t.work} title={t.workTitle} text={lang==='hr'?'Ponudu slažemo nakon prvog razgovora, prema opsegu posla i vašoj sezoni.':'We shape your proposal after our first conversation, based on your needs and season.'}/><div className="plans">{t.plans.map(([n,h,p,sub])=><article key={n}><span>{n}</span><h3>{h}</h3><p>{p}</p><small>{sub}</small><a href={mail}><ArrowUpRight/></a></article>)}</div></section>
-<section className="faq section" id="faq"><div><span className="eyebrow">{t.faq}</span><h2>{t.faqTitle}</h2><p>{lang==='hr'?'Sve što trebate znati prije nego što krenemo.':'Everything you need to know before we get started.'}</p></div><div className="faq-list">{t.faqs.map(([q,a],i)=><article key={q} className={faq===i?'expanded':''}><button onClick={()=>setFaq(faq===i?-1:i)}><span>{q}</span><ChevronDown size={19}/></button>{faq===i&&<p>{a}</p>}</article>)}</div></section>
-<section className="contact" id="contact"><div className="contact-orb">l<span>.</span></div><div className="contact-content"><span className="eyebrow">{t.contact}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p><a className="button light" href={mail}>{t.contactCta}<ArrowUpRight size={17}/></a><small>{lang==='hr'?'Bez obveze. Samo dobar razgovor o vašem poslovanju.':'No obligation. Just a good conversation about your business.'}</small></div><div className="contact-meta"><div><span>{lang==='hr'?'PIŠITE NAM':'SAY HELLO'}</span><a href={mail}>{email}</a></div><div><span>{lang==='hr'?'GDJE RADIMO':'WHERE WE WORK'}</span><p>{t.where}</p></div></div></section></main>
-<footer><a className="brand footer-brand" href="#top"><span className="brand-name">luna<span>.</span></span><small>BY SPLIT CITY GUIDE</small></a><p>{t.footer}</p><a href="https://splitcityguide.net/" target="_blank" rel="noreferrer">Split City Guide <ArrowUpRight size={14}/></a><small>© {new Date().getFullYear()} Luna. {lang==='hr'?'Sva prava pridržana.':'All rights reserved.'}</small></footer></div>}
+import {useEffect,useState} from 'react';
+import {Search,BookOpen,Instagram,Megaphone,MonitorSmartphone,Star,Menu,X,Copy,Check,Plus} from 'lucide-react';
+import {content,EMAIL} from './content.js';
+import Scene,{Phase} from './Scene.jsx';
+
+const ids=['services','process','work','faq','contact'];
+const icons=[Search,BookOpen,Instagram,Megaphone,MonitorSmartphone,Star];
+const Brand=()=><a className="brand" href="#top"><span className="brand-moon" aria-hidden="true"/><span><b>Luna</b><small>by Split City Guide</small></span></a>;
+
+export default function App({lang='hr'}){
+  const t=content[lang];
+  const [open,setOpen]=useState(false),[status,setStatus]=useState('');
+  const mail=`mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+  useEffect(()=>{const esc=e=>e.key==='Escape'&&setOpen(false);addEventListener('keydown',esc);return()=>removeEventListener('keydown',esc)},[]);
+  const copy=async()=>{try{await navigator.clipboard.writeText(EMAIL);setStatus(t.copied)}catch{setStatus(t.copyFail)}};
+  const other=lang==='hr'?'en/':'../';
+  return <div id="top">
+    <a className="skip" href="#main">{t.skip}</a>
+    <header className="header">
+      <Brand/>
+      <nav id="nav" className={open?'nav open':'nav'}>{t.nav.map((n,i)=><a key={ids[i]} href={'#'+ids[i]} onClick={()=>setOpen(false)}>{n}</a>)}</nav>
+      <div className="head-actions">
+        <div className="lang" role="group" aria-label={t.langLabel}>
+          {['hr','en'].map(l=>l===lang?<span key={l} aria-current="true">{l.toUpperCase()}</span>:<a key={l} href={other} lang={l} hrefLang={l}>{l.toUpperCase()}</a>)}
+        </div>
+        <a className="button small" href={mail}>{t.cta}</a>
+        <button className="menu" onClick={()=>setOpen(!open)} aria-label={t.menu} aria-expanded={open} aria-controls="nav">{open?<X/>:<Menu/>}</button>
+      </div>
+    </header>
+    <main id="main">
+      <section className="hero">
+        <div className="hero-copy">
+          <h1>{t.hero}</h1>
+          <p>{t.intro}</p>
+          <div className="actions"><a className="button" href={mail}>{t.cta}</a><a className="button ghost" href="#services">{t.explore}</a></div>
+          <p className="note">{t.note}</p>
+        </div>
+        <Scene/>
+      </section>
+
+      <section className="why wrap">
+        <div><h2>{t.whyTitle}</h2><p className="lead">{t.whyText}</p></div>
+        <ul>{t.whyPoints.map(([h,p])=><li key={h}><h3>{h}</h3><p>{p}</p></li>)}</ul>
+      </section>
+
+      <section id="services" className="services"><div className="wrap">
+        <header className="heading"><h2>{t.serviceTitle}</h2><p className="lead">{t.serviceText}</p></header>
+        <div className="service-list">{t.services.map(([name,desc,items],i)=>{const Icon=icons[i];return <article key={name}>
+          <span className="icon"><Icon size={24} aria-hidden="true"/></span>
+          <div><h3>{name}</h3><p>{desc}</p><ul>{items.map(x=><li key={x}>{x}</li>)}</ul></div>
+        </article>})}</div>
+      </div></section>
+
+      <section id="process" className="process"><div className="wrap">
+        <header className="heading"><h2>{t.processTitle}</h2><p className="lead">{t.processText}</p></header>
+        <ol className="steps">{t.steps.map(([h,p],i)=><li key={h}><Phase step={i}/><h3>{h}</h3><p>{p}</p></li>)}</ol>
+      </div></section>
+
+      <section className="audience wrap">
+        <div><h2>{t.audienceTitle}</h2><p className="lead">{t.audienceText}</p></div>
+        <ul>{t.audiences.map(a=><li key={a}>{a}</li>)}</ul>
+      </section>
+
+      <section id="work" className="work"><div className="wrap">
+        <header className="heading"><h2>{t.workTitle}</h2><p className="lead">{t.workText}</p></header>
+        <div className="plans">{t.plans.map(([n,h,p,sub])=><article key={n}>
+          <h3>{h}</h3><p>{p}</p><p className="for">{sub}</p>
+          <a className="button line" href={mail} aria-label={`${t.contactCta}: ${h}`}>{t.contactCta}</a>
+        </article>)}</div>
+      </div></section>
+
+      <section id="faq" className="faq wrap">
+        <div><h2>{t.faqTitle}</h2><p className="lead">{t.faqText}</p></div>
+        <div>{t.faqs.map(([q,a],i)=><details key={q} open={i===0}><summary>{q}<Plus size={20} aria-hidden="true"/></summary><p>{a}</p></details>)}</div>
+      </section>
+
+      <section id="contact" className="contact"><div className="wrap">
+        <h2>{t.contactTitle}</h2>
+        <p className="lead">{t.contactText}</p>
+        <div className="actions"><a className="button" href={mail}>{t.contactCta}</a>
+          <button className="button ghost" onClick={copy}>{status===t.copied?<Check size={18}/>:<Copy size={18}/>}{t.copy}</button></div>
+        <p className="status" role="status">{status}</p>
+        <p className="note">{t.contactNote}</p>
+        <dl><div><dt>{t.emailLabel}</dt><dd><a href={mail}>{EMAIL}</a></dd></div><div><dt>{t.whereLabel}</dt><dd>{t.where}</dd></div></dl>
+      </div></section>
+    </main>
+    <footer className="wrap">
+      <Brand/><p>{t.footer}</p>
+      <a href="https://splitcityguide.net/" target="_blank" rel="noreferrer">Split City Guide</a>
+      <small suppressHydrationWarning>© {new Date().getFullYear()} Luna. {t.rights}</small>
+    </footer>
+  </div>;
+}
